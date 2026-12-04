@@ -38,11 +38,11 @@ String _chooseImage() {
 final int max = int.tryParse(widget.maxDb) ?? 0; // Turn the max text into a number (0 if it fails)
 
 if (_number > max) {
-return 'assets/monsterangry.png'; // Above the max: picture 3
+return 'assets/monsterangry.png';
 } else if (_number > max * 0.7) {
-return 'assets/monsterworried.png'; // From 70% of the max up to the max: picture 2
+return 'assets/monsterworried.png';
 } else {
-return 'assets/monster.png'; // Below 70% of the max: picture 1
+return 'assets/monster.png';
 }
 }
 

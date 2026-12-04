@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 
-
+// Het Device-scherm. Stateless (voor nu)
 class DeviceScreen extends StatelessWidget {
   const DeviceScreen({super.key});
 
@@ -9,33 +8,23 @@ class DeviceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Device'),
+        title: const Text('Device', style: TextStyle(fontSize: 30),), // Titel in de balk bovenaan
         backgroundColor: Colors.lightGreenAccent,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.devices,
-              size: 80,
-              color: Colors.green,
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Welcome to the Device Page',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton(
+      body: Center( // Zet de inhoud in het midden
+        child: Column( // Onderdelen onder elkaar
+          mainAxisAlignment: .center, // Verticaal gecentreerd
+          children: [Padding(
+        padding: EdgeInsets.all(16.0), // Ruimte rondom de inhoud
+        child: Icon(Icons.devices, size: 80, color: Colors.indigoAccent,),), // Groot apparaat-icoon
+        Padding(
+          padding: EdgeInsets.only(bottom: 16.0), // Ruimte rondom de inhoud
+          child: Text('No device connected', style: TextStyle(fontSize: 20,))),
+            ElevatedButton( // Knop met schaduw
               onPressed: () {
-                // Closes this page and returns to the previous page
-                Navigator.pop(context);
+                Navigator.pop(context); // Terug naar Home
               },
-              child: const Text('Go Back'),
+              child: Text('Back'),
             ),
           ],
         ),

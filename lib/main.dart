@@ -1,39 +1,33 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // Standaard Flutter-widgets (Material Design)
 
-import 'screens/home.dart';
-import 'screens/settings.dart';
-import 'screens/statistics.dart';
+import 'screens/home.dart'; // Hoofdscherm
+import 'screens/settings.dart'; // Instellingen (maximale dB)
+import 'screens/statistics.dart'; // Statistieken
 
+// Startpunt van de app
 void main() {
   runApp(const NoiseMonsterApp());
 }
 
+// De hoofdwidget van de app (heeft zelf geen veranderende gegevens (stateless))
 class NoiseMonsterApp extends StatelessWidget {
   const NoiseMonsterApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Noise Monster App',
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false, // Verbergt het "DEBUG"-bandje
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.indigo),
+        colorScheme: .fromSeed(seedColor: Colors.indigo), // Kleurenpalet
       ),
-      home: const BottomNavigation(),
+      home: const BottomNavigation(), // Eerste scherm: navigatie met 3 tabbladen
     );
   }
 }
 
-class MenuBar extends StatelessWidget {
-  const MenuBar({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(home: BottomNavigation());
-  }
-}
-
+// Scherm met de navigatiebalk onderaan. Stateful, want het onthoudt gegevens.
 class BottomNavigation extends StatefulWidget {
   const BottomNavigation({super.key});
 
@@ -44,137 +38,49 @@ class BottomNavigation extends StatefulWidget {
 
 class _BottomNavigationState
     extends State<BottomNavigation> {
-  int _selectedIndex = 0;
-  String _maxDb = '200';
-  //static const TextStyle optionStyle = TextStyle(
-   // fontSize: 30,
-  //  fontWeight: .bold,
-  //);
+  int _selectedIndex = 0; // Active pagina: 0 = Home, 1 = Statistics, 2 = Settings
+  String _maxDb = '200'; // Maximale dB-waarde (standaard 200)
+
+  // Wordt uitgevoerd als je op een tabblad tikt
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index;
+      _selectedIndex = index; // Onthoud het nieuwe tabblad en teken het scherm opnieuw
     });
   }
-@override
-Widget build(BuildContext context) {
-  final List<Widget> _widgetOptions = <Widget>[
-    HomeScreen(maxDb: _maxDb),
-    const StatisticsScreen(),
-    SettingsScreen(
-      onSubmit: (value) {
-        setState(() {
-          _maxDb = value;
-          _selectedIndex = 0; // Goes back to Home tab
-        });
-      },
-    ),
-  ];
-  //static const List<Widget> _widgetOptions = <Widget>[
-  //  HomeScreen(),
-   // StatisticsScreen(),
-   // SettingsScreen(),
-  //];
+  @override
+  Widget build(BuildContext context) {
+    // De drie schermen, in dezelfde volgorde als de tabbladen
+    final List<Widget> _widgetOptions = <Widget>[
+      HomeScreen(maxDb: _maxDb), // Home krijgt de maximale dB-waarde
+      const StatisticsScreen(),
+      SettingsScreen(
+        // Wordt aangeroepen als de gebruiker in Settings een waarde bevestigt
+        onSubmit: (value) {
+          setState(() {
+            _maxDb = value; // Nieuwe maximale dB opslaan
+            _selectedIndex = 0; // Goes back to Home tab
+          });
+        },
+      ),
+    ];
+    //static const List<Widget> _widgetOptions = <Widget>[
+    //  HomeScreen(),
+    // StatisticsScreen(),
+    // SettingsScreen(),
+    //];
     return Scaffold(
-      body: Center(child: _widgetOptions.elementAt(_selectedIndex)),
+      body: Center(child: _widgetOptions.elementAt(_selectedIndex)), // Toont het gekozen scherm
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.bar_chart_outlined), label: 'Statistics'),
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
         ],
-        currentIndex: _selectedIndex,
+        currentIndex: _selectedIndex, // Markeert het actieve tabblad
         selectedItemColor: Colors.indigo,
-        onTap: _onItemTapped,
+        onTap: _onItemTapped, // Wat er gebeurt bij een tik
       ),
     );
   }
 }
-
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-}
-
 
